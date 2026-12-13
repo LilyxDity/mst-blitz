@@ -9,9 +9,10 @@ def solve(data):
     if n <= 1:
         return "0"
     need = n - 1
+    it = iter(nums[2:])
     edges = [
         (w << 32) | (u << 16) | v
-        for u, v, w in zip(nums[2::3], nums[3::3], nums[4::3])
+        for u, v, w in zip(it, it, it)
         if u != v
     ]
     if len(edges) < need:
